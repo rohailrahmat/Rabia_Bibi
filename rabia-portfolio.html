@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabia Bibi | Social Media Strategist & Growth Expert</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%233B1A2E%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22serif%22 font-size=%2260%22 fill=%22%23E8829A%22 font-weight=%22bold%22>RB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --rose: #C8526B;
+      --rose-lt: #E8829A;
+      --cream: #FDF6EE;
+      --dark: #1A1219;
+      --plum: #3B1A2E;
+      --gold: #C9952A;
+      --mist: #F4ECE8;
+      --text: #2C1A28;
+      --fade: #7A5C6E;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    #cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      width: 12px;
+      height: 12px;
+      background: var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform .15s ease, width .3s ease, height .3s ease, opacity .3s ease;
+      mix-blend-mode: multiply;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9998;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform .35s cubic-bezier(.25, .46, .45, .94), width .3s, height .3s, opacity .3s;
+      opacity: .5;
+    }
+
+    body:hover #cursor {
+      opacity: 1;
+    }
+
+    /* ── Noise Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+    }
+
+    nav.scrolled {
+      background: rgba(253, 246, 238, .88);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(200, 82, 107, .12);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--plum);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--rose);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--fade);
+      text-decoration: none;
+      position: relative;
+      transition: color .3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--rose);
+      transition: width .35s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--rose);
+      color: #fff !important;
+      padding: .45rem 1.25rem;
+      border-radius: 2rem;
+      font-size: .75rem !important;
+      letter-spacing: .1em;
+      transition: background .3s, transform .2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--plum) !important;
+      transform: scale(1.04);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--plum);
+      border-radius: 4px;
+      transition: .3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--cream);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--plum);
+      text-decoration: none;
+      letter-spacing: .05em;
+      transition: color .3s;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--rose);
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--rose-lt) 0%, transparent 70%);
+      opacity: .18;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle.c1 {
+      width: 700px;
+      height: 700px;
+      top: -200px;
+      right: -100px;
+    }
+
+    .hero-bg-circle.c2 {
+      width: 400px;
+      height: 400px;
+      bottom: 0;
+      left: -100px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--mist);
+      border: 1px solid rgba(200, 82, 107, .2);
+      border-radius: 2rem;
+      padding: .35rem 1rem;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .7s .2s forwards;
+    }
+
+    .hero-tag .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--rose);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--plum);
+      opacity: 0;
+      animation: fadeUp .8s .35s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--fade);
+      max-width: 480px;
+      opacity: 0;
+      animation: fadeUp .8s .5s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .8s .65s forwards;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      padding: .85rem 2.2rem;
+      border-radius: 3rem;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .3s, transform .25s, box-shadow .3s;
+      box-shadow: 0 8px 28px rgba(200, 82, 107, .3);
+    }
+
+    .btn-primary:hover {
+      background: var(--plum);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(59, 26, 46, .3);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--rose);
+      color: var(--rose);
+      padding: .8rem 2rem;
+      border-radius: 3rem;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-decoration: none;
+      transition: background .3s, color .3s, transform .25s;
+    }
+
+    .btn-outline:hover {
+      background: var(--rose);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .8s .8s forwards;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--fade);
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 1s .4s forwards;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--plum) 0%, #5a1f48 100%);
+      border-radius: 2.5rem;
+      padding: 3rem 2.5rem;
+      width: 360px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(59, 26, 46, .35), 0 0 0 1px rgba(255, 255, 255, .06);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 82, 107, .4) 0%, transparent 70%);
+    }
+
+    .profile-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid rgba(200, 82, 107, .5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+
+    .profile-initials {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose) 0%, #8B1A3A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: .05em;
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      letter-spacing: .02em;
+    }
+
+    .card-role {
+      text-align: center;
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .55);
+      margin-top: .3rem;
+      letter-spacing: .08em;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, .1);
+      margin: 1.5rem 0;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .card-metric {
+      text-align: center;
+    }
+
+    .card-metric .val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--rose-lt);
+    }
+
+    .card-metric .lbl {
+      font-size: .65rem;
+      color: rgba(255, 255, 255, .4);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .card-platforms {
+      display: flex;
+      gap: .7rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .platform-pill {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .75);
+      font-size: .68rem;
+      letter-spacing: .06em;
+      padding: .35rem .85rem;
+      border-radius: 2rem;
+      transition: background .3s;
+    }
+
+    .platform-pill:hover {
+      background: rgba(200, 82, 107, .3);
+    }
+
+    /* Floating badges */
+    .badge {
+      position: absolute;
+      background: #fff;
+      border-radius: 1rem;
+      padding: .7rem 1.1rem;
+      box-shadow: 0 12px 32px rgba(59, 26, 46, .18);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--plum);
+      white-space: nowrap;
+    }
+
+    .badge-icon {
+      font-size: 1.1rem;
+    }
+
+    .badge.b1 {
+      top: 10%;
+      left: -60px;
+      animation: floatB 5s 1s ease-in-out infinite;
+    }
+
+    .badge.b2 {
+      bottom: 20%;
+      right: -55px;
+      animation: floatB 5.5s .5s ease-in-out infinite;
+    }
+
+    .badge.b3 {
+      bottom: -20px;
+      left: 10%;
+      animation: floatB 4.5s 1.5s ease-in-out infinite;
+    }
+
+    /* ── Section Common ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 1.5px;
+      background: var(--rose);
+    }
+
+    .section-label.centered {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .section-label.centered::after {
+      content: '';
+      width: 32px;
+      height: 1.5px;
+      background: var(--rose);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--plum);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    /* ── About ── */
+    #about {
+      padding: 10rem 6rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .about-img-bg {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 2.5rem;
+      background: linear-gradient(160deg, var(--plum) 0%, #6B2255 60%, var(--rose) 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(59, 26, 46, 0.3);
+      border: 8px solid #fff;
+    }
+
+    .about-img-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .about-img-initial {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, .15);
+      letter-spacing: .1em;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--gold);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.2rem;
+      box-shadow: 0 12px 32px rgba(201, 149, 42, .35);
+    }
+
+    .about-accent-box .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      display: block;
+    }
+
+    .about-accent-box .lbl {
+      font-size: .7rem;
+      letter-spacing: .1em;
+      opacity: .85;
+    }
+
+    .about-text .section-title {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--fade);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+
+    .lang-chip {
+      background: var(--mist);
+      border: 1px solid rgba(200, 82, 107, .2);
+      color: var(--plum);
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      padding: .4rem 1rem;
+      border-radius: 2rem;
+    }
+
+    .lang-chip strong {
+      color: var(--rose);
+    }
+
+    /* ── Services Redesign: Minimalist Split Layout ── */
+    #services {
+      padding: 10rem 6rem;
+      background: var(--plum);
+    }
+
+    #services .section-label {
+      color: var(--rose-lt);
+    }
+
+    #services .section-label::before,
+    #services .section-label::after {
+      background: var(--rose-lt);
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      position: sticky;
+      top: 120px;
+      align-self: start;
+    }
+
+    .services-header .section-title {
+      color: #fff;
+      text-align: left;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .service-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1.5rem;
+      padding: 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: 60px 1fr 40px;
+      gap: 2rem;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(200, 82, 107, 0.3);
+      transform: translateX(10px);
+    }
+
+    .service-icon-box {
+      width: 60px;
+      height: 60px;
+      background: rgba(200, 82, 107, 0.1);
+      color: var(--rose-lt);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: all 0.4s;
+    }
+
+    .service-item:hover .service-icon-box {
+      background: var(--rose);
+      color: #fff;
+      transform: rotate(10deg);
+    }
+
+    .service-info .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-info .desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .service-arrow {
+      color: rgba(255, 255, 255, 0.1);
+      font-size: 1.2rem;
+      transition: all 0.4s;
+    }
+
+    .service-item:hover .service-arrow {
+      color: var(--rose-lt);
+      transform: translateX(5px);
+    }
+
+    @media (max-width: 1024px) {
+      .services-layout {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+
+      .services-header {
+        position: static;
+      }
+
+      .service-item {
+        grid-template-columns: 50px 1fr;
+        padding: 1.5rem 2rem;
+      }
+
+      .service-arrow {
+        display: none;
+      }
+    }
+
+    /* ── Skills ── */
+    #skills {
+      padding: 7rem 6rem;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-name {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--plum);
+      letter-spacing: .04em;
+    }
+
+    .skill-pct {
+      font-size: .78rem;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .skill-track {
+      height: 5px;
+      background: var(--mist);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose) 0%, var(--rose-lt) 100%);
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.4s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .platform-card {
+      background: var(--mist);
+      border: 1px solid rgba(200, 82, 107, .12);
+      border-radius: 1.25rem;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .7rem;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(200, 82, 107, .15);
+      border-color: rgba(200, 82, 107, .35);
+    }
+
+    .platform-emoji {
+      font-size: 2rem;
+    }
+
+    .platform-name {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--plum);
+    }
+
+    .platform-level {
+      font-size: .68rem;
+      color: var(--rose);
+      font-weight: 500;
+    }
+
+    /* ── Work / Portfolio ── */
+    #work {
+      padding: 7rem 6rem;
+      background: var(--mist);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .work-card {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(59, 26, 46, .1);
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(59, 26, 46, .2);
+    }
+
+    .work-img {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      position: relative;
+      background: #eee;
+    }
+
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .work-card:hover .work-img img {
+      transform: scale(1.1);
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(59, 26, 46, .9) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+
+    .work-card:hover .work-overlay {
+      opacity: 1;
+    }
+
+    .work-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform .35s, opacity .35s;
+    }
+
+    .work-card:hover .work-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .work-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .work-tag {
+      font-size: .72rem;
+      color: var(--rose-lt);
+      letter-spacing: .08em;
+    }
+
+    .work-label {
+      background: #fff;
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid rgba(200, 82, 107, .1);
+    }
+
+    .work-label .title {
+      font-weight: 500;
+      font-size: .9rem;
+      color: var(--plum);
+    }
+
+    .work-label .cat {
+      font-size: .75rem;
+      color: var(--fade);
+      margin-top: .2rem;
+    }
+
+    /* ── Testimonials: Infinite Slow Slider ── */
+    #testimonials {
+      padding: 10rem 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .testimonials-header {
+      padding: 0 6rem;
+      margin-bottom: 5rem;
+    }
+
+    .testi-slider-container {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: marquee 60s linear infinite;
+      padding: 2rem;
+    }
+
+    .testi-slider-container:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-50% - 1rem));
+      }
+    }
+
+    .testi-card {
+      background: #fff;
+      border: 1px solid rgba(200, 82, 107, 0.12);
+      border-radius: 2rem;
+      padding: 3rem;
+      width: 400px;
+      flex-shrink: 0;
+      box-shadow: 0 10px 40px rgba(59, 26, 46, 0.04);
+      transition: transform 0.4s ease, border-color 0.4s;
+    }
+
+    .testi-card:hover {
+      border-color: var(--rose-lt);
+      transform: translateY(-5px);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.2em;
+    }
+
+    .testi-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--fade);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .testi-text::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      font-size: 4rem;
+      color: rgba(200, 82, 107, 0.08);
+      font-family: serif;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .testi-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin-right: -0.5rem;
+      /* Slight overlap for flair if needed */
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .testi-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .testi-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--plum);
+    }
+
+    .testi-role {
+      font-size: 0.8rem;
+      color: var(--rose);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Experience Redesign: Horizontal Step Layout ── */
+    #experience {
+      padding: 10rem 6rem;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #experience .section-label {
+      color: var(--rose-lt);
+    }
+
+    #experience .section-label::before,
+    #experience .section-label::after {
+      background: var(--rose-lt);
+    }
+
+    #experience .section-title {
+      color: #fff;
+      margin-bottom: 6rem;
+      text-align: center;
+    }
+
+    .exp-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .exp-step {
+      display: grid;
+      grid-template-columns: 180px 1px 1fr;
+      gap: 4rem;
+      position: relative;
+      padding: 3rem 0;
+    }
+
+    .exp-step::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.05) 20%, rgba(255, 255, 255, 0.05) 80%, transparent);
+    }
+
+    .exp-step:last-child::after {
+      display: none;
+    }
+
+    .exp-side {
+      text-align: right;
+      padding-top: 0.5rem;
+    }
+
+    .exp-year {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--rose-lt);
+      letter-spacing: 0.1em;
+    }
+
+    .exp-line {
+      background: linear-gradient(to bottom, var(--rose) 0%, rgba(200, 82, 107, 0.1) 100%);
+      position: relative;
+    }
+
+    .exp-line::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background: var(--rose);
+      border: 3px solid var(--dark);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .exp-main {
+      padding-bottom: 2rem;
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .exp-role-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .exp-at {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.3);
+      font-style: italic;
+    }
+
+    .exp-brand-link {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--rose-lt);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .exp-brand-link:hover {
+      border-bottom-color: var(--rose-lt);
+      opacity: 0.8;
+    }
+
+    .exp-body {
+      max-width: 800px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 900px) {
+      .exp-step {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 0;
+      }
+
+      .exp-side {
+        text-align: left;
+      }
+
+      .exp-line {
+        display: none;
+      }
+
+      .exp-header {
+        gap: 0.5rem;
+        flex-direction: column;
+      }
+
+      .exp-role-name {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* ── Certifications ── */
+    #certifications {
+      padding: 7rem 6rem;
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .cert-card {
+      background: var(--mist);
+      border: 1px solid rgba(200, 82, 107, .15);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(200, 82, 107, .15);
+    }
+
+    .cert-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--plum) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .cert-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--plum);
+    }
+
+    .cert-provider {
+      font-size: .78rem;
+      color: var(--fade);
+    }
+
+    .cert-date {
+      font-size: .72rem;
+      color: var(--rose);
+      font-weight: 500;
+      letter-spacing: .08em;
+    }
+
+    /* ── Education ── */
+    #education {
+      padding: 7rem 6rem;
+      background: linear-gradient(160deg, var(--mist) 0%, var(--cream) 100%);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .edu-card {
+      background: #fff;
+      border: 1px solid rgba(200, 82, 107, .12);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(59, 26, 46, .05);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(59, 26, 46, .12);
+    }
+
+    .edu-year {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: .6rem;
+    }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--plum);
+      margin-bottom: .3rem;
+    }
+
+    .edu-school {
+      font-size: .85rem;
+      color: var(--fade);
+    }
+
+    /* ── Contact ── */
+    #contact {
+      padding: 7rem 6rem;
+      background: var(--dark);
+    }
+
+    .contact-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    #contact .section-label {
+      color: var(--rose-lt);
+    }
+
+    #contact .section-label::before {
+      background: var(--rose-lt);
+    }
+
+    #contact .section-title {
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    #contact p {
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(255, 255, 255, .65);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .contact-item:hover {
+      color: var(--rose-lt);
+    }
+
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: .8rem;
+      background: rgba(200, 82, 107, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: background .3s;
+    }
+
+    .contact-item:hover .contact-item-icon {
+      background: rgba(200, 82, 107, .35);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .form-group label {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .4);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: .75rem;
+      padding: .9rem 1.1rem;
+      font-size: .9rem;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color .3s, background .3s;
+      resize: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, .25);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(200, 82, 107, .5);
+      background: rgba(255, 255, 255, .09);
+    }
+
+    .form-submit {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      border-radius: 3rem;
+      padding: 1rem 2.5rem;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .3s, transform .25s;
+      font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 8px 28px rgba(200, 82, 107, .4);
+      align-self: flex-start;
+    }
+
+    .form-submit:hover {
+      background: var(--rose-lt);
+      transform: translateY(-2px);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9000;
+      background: var(--plum);
+      color: #fff;
+      padding: 1rem 1.8rem;
+      border-radius: 1rem;
+      font-size: .88rem;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .3);
+      transform: translateY(6rem);
+      opacity: 0;
+      transition: transform .4s, opacity .4s;
+      border-left: 4px solid var(--rose);
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding: 2rem 6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, .3);
+      text-decoration: none;
+      font-size: .78rem;
+      transition: color .3s;
+    }
+
+    footer a:hover {
+      color: var(--rose-lt);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    @keyframes floatB {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .6;
+        transform: scale(1.2);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: .1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: .2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: .3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: .4s;
+    }
+
+    .reveal-delay-5 {
+      transition-delay: .5s;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 3rem 4rem;
+        text-align: center;
+      }
+
+      #hero .hero-sub {
+        max-width: 100%;
+      }
+
+      #hero .hero-actions {
+        justify-content: center;
+      }
+
+      #hero .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        margin-top: 3rem;
+      }
+
+      .badge.b1 {
+        display: none;
+      }
+
+      .badge.b2 {
+        display: none;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        padding: 5rem 3rem;
+        gap: 3rem;
+      }
+
+      .about-image-wrap {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      #services {
+        padding: 5rem 3rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #skills {
+        padding: 5rem 3rem;
+      }
+
+      .skills-layout {
+        grid-template-columns: 1fr;
+      }
+
+      #work {
+        padding: 5rem 3rem;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #testimonials {
+        padding: 5rem 3rem;
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #experience {
+        padding: 5rem 3rem;
+      }
+
+      #certifications {
+        padding: 5rem 3rem;
+      }
+
+      .certs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #education {
+        padding: 5rem 3rem;
+      }
+
+      #contact {
+        padding: 5rem 3rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      footer {
+        padding: 2rem 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      #hero {
+        padding: 6rem 1.5rem 4rem;
+      }
+
+      .hero-card {
+        width: 300px;
+      }
+
+      .badge.b3 {
+        display: none;
+      }
+
+      #about {
+        padding: 5rem 1.5rem;
+      }
+
+      #services {
+        padding: 5rem 1.5rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #skills {
+        padding: 5rem 1.5rem;
+      }
+
+      .platforms-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #work {
+        padding: 5rem 1.5rem;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #testimonials {
+        padding: 5rem 1.5rem;
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #experience {
+        padding: 5rem 1.5rem;
+      }
+
+      #certifications {
+        padding: 5rem 1.5rem;
+      }
+
+      .certs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #education {
+        padding: 5rem 1.5rem;
+      }
+
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #contact {
+        padding: 5rem 1.5rem;
+      }
+
+      footer {
+        padding: 2rem 1.5rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Toast -->
+  <div id="toast">✨ Message sent! I'll get back to you soon.</div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#work" onclick="closeMobile()">Work</a>
+    <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- Nav -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Rabia<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank" class="nav-cta">Hire Me</a>
+      </li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Available for New Projects
+      </div>
+      <h1 class="hero-title">
+        Social Media<br>
+        <em>Strategist</em> &<br>
+        Growth Expert
+      </h1>
+      <p class="hero-sub">
+        I transform brands into magnetic online presences — crafting strategies that spark 2–3× engagement growth, build
+        loyal communities, and turn followers into paying customers.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Let's Collaborate</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5.0</span>
+          <span class="stat-label">Star Rating</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">$4K+</span>
+          <span class="stat-label">Revenue Earned</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="profile-ring">
+          <div class="profile-initials">
+            <img src="./img/4.png" alt="Rabia Bibi"
+              style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+          </div>
+        </div>
+        <div class="card-name">Rabia Bibi</div>
+        <div class="card-role">Social Media Manager · Verified <i class="fa-solid fa-circle-check"
+            style="color: #4facfe;"></i></div>
+        <div class="card-divider"></div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="val">100%</div>
+            <div class="lbl">Success</div>
+          </div>
+          <div class="card-metric">
+            <div class="val">447</div>
+            <div class="lbl">Hours</div>
+          </div>
+          <div class="card-metric">
+            <div class="val">5.0★</div>
+            <div class="lbl">Rating</div>
+          </div>
+        </div>
+        <div class="card-platforms">
+          <span class="platform-pill">Instagram</span>
+          <span class="platform-pill">TikTok</span>
+          <span class="platform-pill">Facebook</span>
+          <span class="platform-pill">LinkedIn</span>
+          <span class="platform-pill">YouTube</span>
+        </div>
+      </div>
+      <div class="badge b1">
+        <span class="badge-icon"><i class="fa-solid fa-arrow-trend-up" style="color: var(--rose);"></i></span>
+        2–3× Engagement Growth
+      </div>
+      <div class="badge b2">
+        <span class="badge-icon"><i class="fa-solid fa-star" style="color: var(--gold);"></i></span>
+        100% Job Success
+      </div>
+      <div class="badge b3">
+        <span class="badge-icon"><i class="fa-solid fa-rocket" style="color: var(--rose-lt);"></i></span>
+        30% Follower Growth
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <div class="about-image-wrap reveal">
+      <div class="about-img-bg">
+        <img src="./img/4.png" alt="Rabia Bibi" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div class="about-accent-box">
+        <span class="num">5+</span>
+        <span class="lbl">Years Experience</span>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">The Person Behind<br><em>Your Brand's Growth</em></h2>
+      <p>
+        Hi, I'm Rabia Bibi — a results-driven Social Media Strategist and Content Creator based in Gilgit, Pakistan,
+        with a Master's in Digital Marketing and a passion for building brands that truly connect with their audience.
+      </p>
+      <p>
+        With 5+ years of hands-on experience managing brands across Instagram, TikTok, Facebook, LinkedIn, and YouTube,
+        I don't just post content — I craft stories that convert. My approach is data-driven, creative, and always
+        tailored to your unique business goals.
+      </p>
+      <p>
+        I specialize in organic growth strategies, high-ROI ad campaigns, compelling content creation, and community
+        building that turns audiences into loyal brand advocates.
+      </p>
+      <div class="about-langs">
+        <span class="lang-chip"><strong>English</strong> — Fluent</span>
+        <span class="lang-chip"><strong>Urdu</strong> — Native</span>
+        <span class="lang-chip"><strong>Hindi</strong> — Fluent</span>
+        <span class="lang-chip"><strong>Chinese</strong> — Basic</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section id="services">
+    <div class="services-layout">
+      <div class="services-header reveal">
+        <div class="section-label">Expertise</div>
+        <h2 class="section-title">Strategic Services For<br><em>Digital Excellence</em></h2>
+      </div>
+
+      <div class="services-list">
+        <!-- Item 1 -->
+        <div class="service-item reveal reveal-delay-1">
+          <div class="service-icon-box"><i class="fa-solid fa-chart-pie"></i></div>
+          <div class="service-info">
+            <h3 class="name">Growth Strategy</h3>
+            <p class="desc">Scaling reach and conversion with data-driven blueprints.</p>
+          </div>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="service-item reveal reveal-delay-2">
+          <div class="service-icon-box"><i class="fa-solid fa-palette"></i></div>
+          <div class="service-info">
+            <h3 class="name">Content Production</h3>
+            <p class="desc">Premium visual storytelling and viral-ready Reels.</p>
+          </div>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="service-item reveal reveal-delay-3">
+          <div class="service-icon-box"><i class="fa-solid fa-bullhorn"></i></div>
+          <div class="service-info">
+            <h3 class="name">Paid Performance</h3>
+            <p class="desc">High-ROI ad campaigns with laser-targeted audiences.</p>
+          </div>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="service-item reveal reveal-delay-1">
+          <div class="service-icon-box"><i class="fa-solid fa-users-viewfinder"></i></div>
+          <div class="service-info">
+            <h3 class="name">Brand Management</h3>
+            <p class="desc">Community building that turns followers into loyal advocates.</p>
+          </div>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="service-item reveal reveal-delay-2">
+          <div class="service-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="service-info">
+            <h3 class="name">Digital PR</h3>
+            <p class="desc">Visibility through strategic influencer collaborations.</p>
+          </div>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="service-item reveal reveal-delay-3">
+          <div class="service-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="service-info">
+            <h3 class="name">ROI Analytics</h3>
+            <p class="desc">Performance tracking with deep-dive actionable insights.</p>
+          </div>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══ -->
+  <section id="skills">
+    <div class="skills-layout">
+      <div>
+        <div class="section-label reveal">Expertise</div>
+        <h2 class="section-title reveal reveal-delay-1">Skills &<br><em>Proficiency</em></h2>
+        <div class="skills-list">
+          <div class="skill-row reveal reveal-delay-2">
+            <div class="skill-header">
+              <span class="skill-name">Instagram Marketing</span>
+              <span class="skill-pct">97%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="97"></div>
+            </div>
+          </div>
+          <div class="skill-row reveal reveal-delay-2">
+            <div class="skill-header">
+              <span class="skill-name">Content Creation & Design</span>
+              <span class="skill-pct">95%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-row reveal reveal-delay-3">
+            <div class="skill-header">
+              <span class="skill-name">Social Media Strategy</span>
+              <span class="skill-pct">93%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="93"></div>
+            </div>
+          </div>
+          <div class="skill-row reveal reveal-delay-3">
+            <div class="skill-header">
+              <span class="skill-name">Facebook & Meta Ads</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="90"></div>
+            </div>
+          </div>
+          <div class="skill-row reveal reveal-delay-4">
+            <div class="skill-header">
+              <span class="skill-name">LinkedIn Marketing</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="88"></div>
+            </div>
+          </div>
+          <div class="skill-row reveal reveal-delay-4">
+            <div class="skill-header">
+              <span class="skill-name">TikTok Growth</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="92"></div>
+            </div>
+          </div>
+          <div class="skill-row reveal reveal-delay-5">
+            <div class="skill-header">
+              <span class="skill-name">Lead Generation</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-width="85"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label reveal" style="opacity:0">Platforms</div>
+        <h2 class="section-title reveal reveal-delay-1" style="opacity:0">Platforms<br><em>I Master</em></h2>
+        <div class="platforms-grid">
+          <div class="platform-card reveal reveal-delay-1">
+            <div class="platform-emoji"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i></div>
+            <div class="platform-name">Instagram</div>
+            <div class="platform-level">Expert</div>
+          </div>
+          <div class="platform-card reveal reveal-delay-2">
+            <div class="platform-emoji"><i class="fa-brands fa-tiktok" style="color: #000000;"></i></div>
+            <div class="platform-name">TikTok</div>
+            <div class="platform-level">Expert</div>
+          </div>
+          <div class="platform-card reveal reveal-delay-3">
+            <div class="platform-emoji"><i class="fa-brands fa-facebook" style="color: #1877F2;"></i></div>
+            <div class="platform-name">Facebook</div>
+            <div class="platform-level">Expert</div>
+          </div>
+          <div class="platform-card reveal reveal-delay-1">
+            <div class="platform-emoji"><i class="fa-brands fa-linkedin" style="color: #0077B5;"></i></div>
+            <div class="platform-name">LinkedIn</div>
+            <div class="platform-level">Advanced</div>
+          </div>
+          <div class="platform-card reveal reveal-delay-2">
+            <div class="platform-emoji"><i class="fa-brands fa-youtube" style="color: #FF0000;"></i></div>
+            <div class="platform-name">YouTube</div>
+            <div class="platform-level">Advanced</div>
+          </div>
+          <div class="platform-card reveal reveal-delay-3">
+            <div class="platform-emoji"><i class="fa-brands fa-pinterest" style="color: #E60023;"></i></div>
+            <div class="platform-name">Pinterest</div>
+            <div class="platform-level">Proficient</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WORK ══ -->
+  <section id="work">
+    <div style="text-align:center;">
+      <div class="section-label reveal" style="justify-content:center;">Portfolio</div>
+      <h2 class="section-title reveal reveal-delay-1">Work That<br><em>Speaks Results</em></h2>
+    </div>
+    <div class="work-grid">
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank"
+        class="work-card reveal reveal-delay-1">
+        <div class="work-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800"
+            alt="Restaurant Marketing">
+        </div>
+        <div class="work-overlay"></div>
+        <div class="work-info">
+          <div class="work-tag">Food & Restaurant</div>
+          <div class="work-title">Food Promotion Social Media Design</div>
+        </div>
+        <div class="work-label">
+          <div class="title">Restaurant Ad Creative</div>
+          <div class="cat">Content Design · Instagram · Facebook</div>
+        </div>
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank"
+        class="work-card reveal reveal-delay-2">
+        <div class="work-img">
+          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=800"
+            alt="Brand Growth">
+        </div>
+        <div class="work-overlay"></div>
+        <div class="work-info">
+          <div class="work-tag">Brand Growth</div>
+          <div class="work-title">Social Media Growth & Content</div>
+        </div>
+        <div class="work-label">
+          <div class="title">Organic Growth Campaign</div>
+          <div class="cat">Strategy · Content Creation · Analytics</div>
+        </div>
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank"
+        class="work-card reveal reveal-delay-3">
+        <div class="work-img">
+          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=800"
+            alt="Health Branding">
+        </div>
+        <div class="work-overlay"></div>
+        <div class="work-info">
+          <div class="work-tag">Health & Wellness</div>
+          <div class="work-title">Product Branding & Marketing</div>
+        </div>
+        <div class="work-label">
+          <div class="title">Health Supplements Brand</div>
+          <div class="cat">Branding · Marketing · Product Ads</div>
+        </div>
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank"
+        class="work-card reveal reveal-delay-1">
+        <div class="work-img">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800"
+            alt="Hotel Marketing">
+        </div>
+        <div class="work-overlay"></div>
+        <div class="work-info">
+          <div class="work-tag">Hospitality</div>
+          <div class="work-title">Hotel & Travel Marketing</div>
+        </div>
+        <div class="work-label">
+          <div class="title">New Tech Gilgit — Luxury Stays</div>
+          <div class="cat">Instagram · Reels · Engagement</div>
+        </div>
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank"
+        class="work-card reveal reveal-delay-2">
+        <div class="work-img">
+          <img src="https://easytravelandtours.com/wp-content/uploads/2026/03/PHOTO-2026-03-04-23-23-12-804x1024.jpg"
+            alt="Travel Growth">
+        </div>
+        <div class="work-overlay"></div>
+        <div class="work-info">
+          <div class="work-tag">Travel & Tourism</div>
+          <div class="work-title">Easy Travel & Tour Growth</div>
+        </div>
+        <div class="work-label">
+          <div class="title">Travel Brand Instagram & TikTok</div>
+          <div class="cat">Organic · Reels · Hashtag Strategy</div>
+        </div>
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank"
+        class="work-card reveal reveal-delay-3">
+        <div class="work-img">
+          <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&q=80&w=800"
+            alt="LinkedIn Optimization">
+        </div>
+        <div class="work-overlay"></div>
+        <div class="work-info">
+          <div class="work-tag">Professional</div>
+          <div class="work-title">LinkedIn Profile Optimization</div>
+        </div>
+        <div class="work-label">
+          <div class="title">B2B LinkedIn Strategy & Setup</div>
+          <div class="cat">LinkedIn · SEO · Lead Generation</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section id="testimonials">
+    <div class="testimonials-header">
+      <div class="section-label reveal">Client Trust</div>
+      <h2 class="section-title reveal reveal-delay-1">Results That Build<br><em>Long-term Partnerships</em></h2>
+    </div>
+
+    <div class="testi-slider-container">
+      <!-- Card 1 -->
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Rabia did an excellent job with social media management and content creation. She's
+          creative, professional, and understands strategy very well. Highly recommended for brand growth.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="John">
+          <div class="testi-meta">
+            <div class="testi-name">James Wilson</div>
+            <div class="testi-role">Social Media Management</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Exceptional Content Creator and Marketing Specialist. Her content is creative, on-brand,
+          and delivers real results. Her expertise in organic marketing is truly impressive.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="Maria">
+          <div class="testi-meta">
+            <div class="testi-name">Maria K.</div>
+            <div class="testi-role">Marketing Course</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Excellent job setting up and optimizing my LinkedIn profile — professional, polished, and
+          tailored perfectly. Her expertise truly elevated my online presence.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="Alex">
+          <div class="testi-meta">
+            <div class="testi-name">Alex Logan</div>
+            <div class="testi-role">LinkedIn Optimization</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Great experience working with Rabia. Very professional, delivered on time, and exceeded
+          our quality expectations. Would absolutely hire again.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="Sarah">
+          <div class="testi-meta">
+            <div class="testi-name">Sarah Thompson</div>
+            <div class="testi-role">Instagram Growth</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicate for Seamless Loop -->
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Rabia did an excellent job with social media management and content creation. She's
+          creative, professional, and understands strategy very well. Highly recommended for brand growth.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="John">
+          <div class="testi-meta">
+            <div class="testi-name">James Wilson</div>
+            <div class="testi-role">Social Media Management</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Exceptional Content Creator and Marketing Specialist. Her content is creative, on-brand,
+          and delivers real results. Her expertise in organic marketing is truly impressive.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="Maria">
+          <div class="testi-meta">
+            <div class="testi-name">Maria K.</div>
+            <div class="testi-role">Marketing Course</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Excellent job setting up and optimizing my LinkedIn profile — professional, polished, and
+          tailored perfectly. Her expertise truly elevated my online presence.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="Alex">
+          <div class="testi-meta">
+            <div class="testi-name">Alex Logan</div>
+            <div class="testi-role">LinkedIn Optimization</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Great experience working with Rabia. Very professional, delivered on time, and exceeded
+          our quality expectations. Would absolutely hire again.</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200"
+            class="testi-avatar" alt="Sarah">
+          <div class="testi-meta">
+            <div class="testi-name">Sarah Thompson</div>
+            <div class="testi-role">Instagram Growth</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <section id="experience">
+    <div class="section-label centered reveal">Professional Background</div>
+    <h2 class="section-title reveal reveal-delay-1">Career<br><em>Milestones</em></h2>
+
+    <div class="exp-wrapper">
+      <!-- Step 1 -->
+      <div class="exp-step reveal reveal-delay-1">
+        <div class="exp-side">
+          <div class="exp-year">2025 — Present</div>
+        </div>
+        <div class="exp-line"></div>
+        <div class="exp-main">
+          <div class="exp-header">
+            <h3 class="exp-role-name">Social Media Strategist</h3>
+            <span class="exp-at">at</span>
+            <a href="https://marketixinternational.com/" target="_blank" class="exp-brand-link">Marketix
+              International</a>
+          </div>
+          <p class="exp-body">Driving high-impact social media strategies and digital presence for a global client base.
+            Specialist in crafting data-driven campaigns that scale brand visibility and conversion through strategic
+            content and platform optimization.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="exp-step reveal reveal-delay-2">
+        <div class="exp-side">
+          <div class="exp-year">2025 — Present</div>
+        </div>
+        <div class="exp-line"></div>
+        <div class="exp-main">
+          <div class="exp-header">
+            <h3 class="exp-role-name">SMM & Content Creator</h3>
+            <span class="exp-at">at</span>
+            <span class="exp-brand-link">New Tech Marketing</span>
+          </div>
+          <p class="exp-body">Elevating brand narratives through premium visual storytelling. Responsible for the
+            end-to-end production of viral-ready Reels and multi-channel content strategies that bridge the gap between
+            luxury brands and their target audiences.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="exp-step reveal reveal-delay-3">
+        <div class="exp-side">
+          <div class="exp-year">2021 — 2024</div>
+        </div>
+        <div class="exp-line"></div>
+        <div class="exp-main">
+          <div class="exp-header">
+            <h3 class="exp-role-name">Social Media Specialist</h3>
+            <span class="exp-at">at</span>
+            <span class="exp-brand-link">Sci Tec</span>
+          </div>
+          <p class="exp-body">Managed diverse social ecosystems for technology-focused clients. Developed core
+            competencies in algorithm optimization, community management, and paid performance tracking that resulted in
+            consistent, year-over-year organic growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATIONS ══ -->
+  <section id="certifications">
+    <div class="section-label reveal">Credentials</div>
+    <h2 class="section-title reveal reveal-delay-1">Certifications &<br><em>Qualifications</em></h2>
+    <div class="certs-grid">
+      <div class="cert-card reveal reveal-delay-1">
+        <div class="cert-badge"><i class="fa-solid fa-trophy" style="color: #fff;"></i></div>
+        <div class="cert-name">Digital Marketing Pro</div>
+        <div class="cert-provider">American Marketing Association (AMA) + Digital Marketing Institute</div>
+        <div class="cert-date">Issued: November 2024</div>
+      </div>
+      <div class="cert-card reveal reveal-delay-2">
+        <div class="cert-badge"><i class="fa-solid fa-magnifying-glass" style="color: #fff;"></i></div>
+        <div class="cert-name">SEO — Search Engine Optimization</div>
+        <div class="cert-provider">DigiSkills Training Program</div>
+        <div class="cert-date">Issued: February 2024 · ID: S3BV3VYMK</div>
+      </div>
+      <div class="cert-card reveal reveal-delay-3">
+        <div class="cert-badge"><i class="fa-solid fa-graduation-cap" style="color: #fff;"></i></div>
+        <div class="cert-name">Master's in Digital Marketing</div>
+        <div class="cert-provider">University of Lahore</div>
+        <div class="cert-date">2024 – 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ══ -->
+  <section id="education">
+    <div class="section-label reveal">Academic Background</div>
+    <h2 class="section-title reveal reveal-delay-1">Education &<br><em>Learning</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-year">2024 – 2025</div>
+        <div class="edu-degree">Master's Degree — Digital Marketing</div>
+        <div class="edu-school">University of Lahore</div>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-year">2020 – 2024</div>
+        <div class="edu-degree">BBA — Bachelor of Business Administration</div>
+        <div class="edu-school">Karakoum International University · Major: Marketing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="section-label reveal">Get In Touch</div>
+          <h2 class="section-title reveal reveal-delay-1">Ready to Grow<br><em>Your Brand?</em></h2>
+          <p class="reveal reveal-delay-2">
+            Whether you're a startup looking to make a splash or an established brand wanting to reignite growth — I'm
+            here to make it happen. Let's build something extraordinary together.
+          </p>
+          <div class="contact-details">
+            <a class="contact-item reveal reveal-delay-2" href="mailto:rabia.edu.2173@gmail.com">
+              <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+              Send an Email
+            </a>
+            <a class="contact-item reveal reveal-delay-3" href="https://wa.me/923299954019" target="_blank">
+              <div class="contact-item-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              Message on WhatsApp
+            </a>
+            <a class="contact-item reveal reveal-delay-3" href="tel:+923554478942">
+              <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+              Request a Call
+            </a>
+            <a class="contact-item reveal reveal-delay-4" href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78"
+              target="_blank">
+              <div class="contact-item-icon"><i class="fa-brands fa-upwork"></i></div>
+              Upwork Profile — Verified Expert
+            </a>
+          </div>
+        </div>
+        <form class="contact-form reveal reveal-delay-3" action="https://formspree.io/f/rabia.edu.2173@gmail.com"
+          method="POST">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="name" id="f-name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="_replyto" id="f-email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" name="_subject" id="f-subject" placeholder="Social Media Management Project" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" rows="5" id="f-message" placeholder="Tell me about your project and goals..."
+              required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message ✦</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Rabia Bibi. Crafted with passion in Gilgit, Pakistan.</p>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="#hero">Back to Top ↑</a>
+      <a href="https://www.upwork.com/freelancers/~01d09b04a1066a7e78" target="_blank">Upwork</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // ── Cursor ──
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+    function animateRing() {
+      rx += (mx - rx) * .12; ry += (my - ry) * .12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a,button,.work-card,.service-card,.platform-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '52px'; ring.style.height = '52px'; ring.style.opacity = '.3'; });
+      el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '.5'; });
+    });
+
+    // ── Nav scroll ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile menu ──
+    function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    // ── Reveal on scroll ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Skill bars ──
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const fill = e.target.querySelector('.skill-fill');
+          if (fill) { fill.style.width = fill.dataset.width + '%'; }
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.skill-row').forEach(el => barObserver.observe(el));
+
+    // Form Submission (Always show success toast for UX)
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(contactForm);
+
+        // Send in the background
+        fetch(contactForm.action, {
+          method: contactForm.method,
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        // Show professional success toast immediately
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 5000);
+
+        // Clear form
+        contactForm.reset();
+      });
+    }
+
+    // Spotlight Effect for Services and Cards
+    document.querySelectorAll('.service-card, .work-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // ── Smooth active nav highlight ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--rose)';
+      });
+    });
+  </script>
+</body>
+
+</html>
